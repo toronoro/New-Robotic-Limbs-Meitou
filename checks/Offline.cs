@@ -31,7 +31,9 @@ internal static class Offline
     {
         var manifest = CodeModManifest.Read(manifestPath);
         Assert(CodeModChecks.ApiProblem(manifest) == null && manifest.ApiVersion == ModApi.DependenciesVersion, "API");
-        Assert(CodeModChecks.GameVersionProblem(manifest, new CodeModVersion(0, 37, 0)) == null, "version accepted");
+        Assert(CodeModChecks.GameVersionProblem(manifest, new CodeModVersion(0, 37, 0)) == null, "0.37.0 accepted");
+        Assert(CodeModChecks.GameVersionProblem(manifest, new CodeModVersion(0, 39, 0)) == null, "0.39.0 accepted");
+        Assert(CodeModChecks.GameVersionProblem(manifest, new CodeModVersion(0, 39, 1)) != null, "newer release");
         Assert(CodeModChecks.GameVersionProblem(manifest, new CodeModVersion(0, 36, 0)) != null, "other release");
         Assert(manifest.Entry == typeof(Entry).FullName && manifest.Assemblies.Single() == typeof(Entry).Assembly.GetName().Name + ".dll", "entry");
         Assert(new Entry() is IModDataPhase && new Entry() is IMod, "mod contracts");
@@ -46,7 +48,7 @@ internal static class Offline
         var module = new FcsFile
         {
             Version = 2, NextId = 2, Author = "toronoro",
-            Description = "New Robotic Limbs Port for Meitou 0.37.0. Requires New Robotic Limbs (Ganzorc; archive by Strawander) loaded first."
+            Description = "New Robotic Limbs Port for Meitou 0.37.0-0.39.0. Requires New Robotic Limbs (Ganzorc; archive by Strawander) loaded first."
         };
         module.Dependencies.Add(Source);
         using (var output = new FileStream(Integration.File, FileMode.CreateNew, FileAccess.Write)) FcsWriter.Write(module, output);
