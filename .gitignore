@@ -1,0 +1,10 @@
+*
+!.gitignore
+!.gitattributes
+!README.md
+!src/
+!src/*.cs
+!src/meitou.json
+!checks/
+!checks/*.cs
+!build.py

@@ -1,0 +1,10 @@
+{
+  "id": "project.newroboticlimbs.meitou",
+  "version": "2.0.0",
+  "apiVersion": 2,
+  "gameVersion": "=0.37.0",
+  "assemblies": [
+    "NewRoboticLimbsMeitou.dll"
+  ],
+  "entry": "NewRoboticLimbsMeitou.Entry"
+}
