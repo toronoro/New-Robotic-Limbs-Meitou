@@ -1,8 +1,8 @@
 {
   "id": "project.newroboticlimbs.meitou",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "apiVersion": 2,
-  "gameVersion": ">=0.37.0 <=0.39.0",
+  "gameVersion": ">=0.37.0 <=0.42.0",
   "assemblies": [
     "NewRoboticLimbsMeitou.dll"
   ],

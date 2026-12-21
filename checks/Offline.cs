@@ -22,7 +22,9 @@ internal static class Offline
 
     public static void Main(string[] args)
     {
-        AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath("NewRoboticLimbsMeitou.dll"));
+        // dotnet exec --depsfile points AppContext.BaseDirectory at the client. Only load the adapter beside this test assembly.
+        string directory = Path.GetDirectoryName(typeof(Offline).Assembly.Location) ?? throw new InvalidDataException("test assembly location");
+        AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(directory, "NewRoboticLimbsMeitou.dll"));
         Run(args.Single());
     }
 
@@ -33,7 +35,13 @@ internal static class Offline
         Assert(CodeModChecks.ApiProblem(manifest) == null && manifest.ApiVersion == ModApi.DependenciesVersion, "API");
         Assert(CodeModChecks.GameVersionProblem(manifest, new CodeModVersion(0, 37, 0)) == null, "0.37.0 accepted");
         Assert(CodeModChecks.GameVersionProblem(manifest, new CodeModVersion(0, 39, 0)) == null, "0.39.0 accepted");
-        Assert(CodeModChecks.GameVersionProblem(manifest, new CodeModVersion(0, 39, 1)) != null, "newer release");
+        Assert(CodeModChecks.GameVersionProblem(manifest, new CodeModVersion(0, 42, 0)) == null, "0.42.0 accepted");
+        Assert(CodeModChecks.GameVersionProblem(manifest, new CodeModVersion(0, 42, 1)) != null, "newer release");
+        // Meitou checks gameVersion against version.Release, not the full SemVer. This is not a prerelease support claim.
+        var preview = new CodeModVersion(0, 42, 0) { Prerelease = "rc.1" };
+        Assert(manifest.GameVersion is { } range && !range.Contains(preview), "raw range excludes prereleases");
+        Assert(CodeModChecks.GameVersionProblem(manifest, preview) == null, "loader uses base release");
+        Assert(CodeModChecks.GameVersionProblem(manifest, new CodeModVersion(0, 43, 0) { Prerelease = "rc.1" }) != null, "future preview");
         Assert(CodeModChecks.GameVersionProblem(manifest, new CodeModVersion(0, 36, 0)) != null, "other release");
         Assert(manifest.Entry == typeof(Entry).FullName && manifest.Assemblies.Single() == typeof(Entry).Assembly.GetName().Name + ".dll", "entry");
         Assert(new Entry() is IModDataPhase && new Entry() is IMod, "mod contracts");
@@ -48,7 +56,7 @@ internal static class Offline
         var module = new FcsFile
         {
             Version = 2, NextId = 2, Author = "toronoro",
-            Description = "New Robotic Limbs Port for Meitou 0.37.0-0.39.0. Requires New Robotic Limbs (Ganzorc; archive by Strawander) loaded first."
+            Description = "New Robotic Limbs Port for Meitou 0.37.0-0.42.0. Requires New Robotic Limbs (Ganzorc; archive by Strawander) loaded first."
         };
         module.Dependencies.Add(Source);
         using (var output = new FileStream(Integration.File, FileMode.CreateNew, FileAccess.Write)) FcsWriter.Write(module, output);

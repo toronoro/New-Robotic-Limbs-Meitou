@@ -1,6 +1,6 @@
 # [Meitou Client] New Robotic Limbs Port
 
-**Requires [New Robotic Limbs](https://steamcommunity.com/sharedfiles/filedetails/?id=3857104016) and MeitouClient 0.37.0–0.39.0.** This is an unofficial code mod, not a replacement for the archive. Original mod by Ganzorc, preservation upload by Strawander. No original game or Workshop assets are included.
+**Requires [New Robotic Limbs](https://steamcommunity.com/sharedfiles/filedetails/?id=3857104016) and MeitouClient 0.37.0–0.42.0.** This is an unofficial code mod, not a replacement for the archive. Original mod by Ganzorc, preservation upload by Strawander. No original game or Workshop assets are included.
 
 This is not my mod. It is an unofficial port of New Robotic Limbs so it runs on Meitou, the open-source Kenshi engine. The idea, design and original mod belong to its author; all credit goes to them. I only rewrote it for Meitou's mod API. If the original author wants this port taken down or changed, tell me and I will do it.
 
@@ -14,7 +14,7 @@ For a manual install use **only** the `ScarletDustAnimationLinks` folder from a 
 
 ## What changes
 
-- The archive supplies the map, people, limbs, items, research, art and animation files. The [FCS header](checks/Offline.cs) declares the archive as its sole data dependency and contains no records. The [code manifest](src/meitou.json) accepts 0.37.0 through 0.39.0 (inclusive). The endpoints are checked separately; 0.38.x is in range but untested.
+- The archive supplies the map, people, limbs, items, research, art and animation files. The [FCS header](checks/Offline.cs) declares the archive as its sole data dependency and contains no records. The [code manifest](src/meitou.json) accepts 0.37.0 through 0.42.0 (inclusive). Use stable releases only: Meitou checks the base version, so it can also admit unsupported previews. The range is a loader check, not a claim that every intermediate build has been playtested.
 - [Late data edits](src/Integration.cs) give an otherwise unchanged, unowned Scarlet Dust a local faction with default relation zero. This lets the engine consider the original resident squad when assigning a house. No forced spawn, extra guards, hostility, AI or dialogue edits. Neutral starting relations do not prevent combat.
 - The adapter checks the eight original limb recipes and research links without changing them. It restores `generic use` on the robot limb smith only when the archive is the sole modifier, the list is empty and the stock animation is unchanged. Other assignments take priority.
 - [Animation links](src/MotionLinks.cs) are conditional on known record sources, body mesh pairs and animation filenames. Optional packs are not required. Unknown bodies are skipped; a matching filename alone is not proof of visual compatibility.
